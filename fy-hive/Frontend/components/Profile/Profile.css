@@ -1,0 +1,1432 @@
+/* ===================================
+   HONEY THEME PROFILE PAGE
+   Main Colors: #FFC83D (Honey), #000000 (Black)
+   =================================== */
+
+:root {
+  --profile-bg:
+    radial-gradient(circle at 8% 12%, rgba(255, 200, 61, 0.22), transparent 34%),
+    radial-gradient(circle at 92% 20%, rgba(247, 181, 40, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(255, 226, 151, 0.14), transparent 44%),
+    linear-gradient(140deg, #f6f7fb 0%, #ffffff 44%, #f3f5fb 100%);
+  --profile-text: #1f2328;
+  --honey-grid-line: rgba(255, 200, 61, 0.12);
+  --profile-overlay: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="light"] {
+  --profile-bg:
+    radial-gradient(circle at 8% 12%, rgba(255, 200, 61, 0.22), transparent 34%),
+    radial-gradient(circle at 92% 20%, rgba(247, 181, 40, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(255, 226, 151, 0.14), transparent 44%),
+    linear-gradient(140deg, #f6f7fb 0%, #ffffff 44%, #f3f5fb 100%);
+  --profile-text: #1f2328;
+  --honey-grid-line: rgba(255, 200, 61, 0.12);
+  --profile-overlay: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] {
+  --profile-bg:
+    radial-gradient(circle at 14% 16%, rgba(255, 200, 61, 0.1), transparent 36%),
+    radial-gradient(circle at 86% 10%, rgba(255, 184, 42, 0.08), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(255, 196, 53, 0.07), transparent 48%),
+    linear-gradient(140deg, #050505 0%, #111111 45%, #090909 100%);
+  --profile-text: #ffffff;
+  --honey-grid-line: rgba(255, 200, 61, 0.05);
+  --profile-overlay: rgba(0, 0, 0, 0.28);
+}
+
+/* Reset and Base Styles */
+.profile-page {
+  width: 100vw;
+  min-height: 100vh;
+  background: none;
+  color: var(--profile-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: none;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===================================
+   HONEYCOMB ANIMATED BACKGROUND
+   =================================== */
+.honeycomb-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(30deg, transparent 48%, var(--honey-grid-line) 49%, var(--honey-grid-line) 51%, transparent 52%),
+    linear-gradient(90deg, transparent 48%, var(--honey-grid-line) 49%, var(--honey-grid-line) 51%, transparent 52%),
+    linear-gradient(150deg, transparent 48%, var(--honey-grid-line) 49%, var(--honey-grid-line) 51%, transparent 52%);
+  background-size: 100px 173.2px;
+  background-position: 0 0, 0 0, 0 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: honeycombFlow 20s linear infinite;
+}
+
+@keyframes honeycombFlow {
+  0% {
+    background-position: 0 0, 0 0, 0 0;
+    opacity: 0.6;
+  }
+  50% {
+    background-position: 50px 86.6px, 50px 86.6px, 50px 86.6px;
+    opacity: 0.8;
+  }
+  100% {
+    background-position: 100px 173.2px, 100px 173.2px, 100px 173.2px;
+    opacity: 0.6;
+  }
+}
+
+/* ===================================
+   FLYING BEES ANIMATION
+   =================================== */
+.flying-bees {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bee {
+  position: absolute;
+  color: #FFC83D;
+  font-size: 32px;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 61, 0.5));
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bee-1 {
+  top: 15%;
+  left: -50px;
+  animation: flyAcross1 25s infinite;
+}
+
+.bee-2 {
+  top: 45%;
+  left: -50px;
+  animation: flyAcross2 30s infinite 5s;
+}
+
+.bee-3 {
+  top: 75%;
+  left: -50px;
+  animation: flyAcross3 28s infinite 10s;
+}
+
+@keyframes flyAcross1 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(30vw, -50px) rotate(15deg);
+  }
+  50% {
+    transform: translate(60vw, 20px) rotate(-10deg);
+  }
+  75% {
+    transform: translate(90vw, -30px) rotate(20deg);
+  }
+  100% {
+    transform: translate(110vw, 0) rotate(0deg);
+  }
+}
+
+@keyframes flyAcross2 {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scaleX(-1);
+  }
+  30% {
+    transform: translate(40vw, 30px) rotate(-20deg) scaleX(-1);
+  }
+  60% {
+    transform: translate(70vw, -40px) rotate(15deg) scaleX(-1);
+  }
+  100% {
+    transform: translate(110vw, 0) rotate(0deg) scaleX(-1);
+  }
+}
+
+@keyframes flyAcross3 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(25vw, -60px) rotate(25deg);
+  }
+  40% {
+    transform: translate(50vw, 10px) rotate(-15deg);
+  }
+  70% {
+    transform: translate(85vw, -20px) rotate(10deg);
+  }
+  100% {
+    transform: translate(110vw, 0) rotate(0deg);
+  }
+}
+
+/* ===================================
+   LOADING STATES WITH HONEY THEME
+   =================================== */
+.loading-container,
+.error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  z-index: 10;
+  position: relative;
+}
+
+.honey-loader {
+  text-align: center;
+}
+
+.bee-loading {
+  font-size: 64px;
+  color: #FFC83D;
+  animation: beeHover 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 200, 61, 0.6));
+}
+
+@keyframes beeHover {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(-5deg);
+  }
+}
+
+.loading-text {
+  margin-top: 24px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #FFC83D;
+  background: linear-gradient(90deg, #FFC83D, #FFD700, #FFC83D);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.error-container {
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error-icon {
+  font-size: 64px;
+}
+
+.error-text {
+  font-size: 18px;
+  color: #ff6b6b;
+}
+
+/* ===================================
+   PROFILE CONTAINER
+   =================================== */
+.profile-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 5;
+}
+
+/* ===================================
+   PROFILE HEADER WITH HONEY THEME
+   =================================== */
+.profile-header-honey {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 200, 61, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
+  border: 2px solid rgba(255, 200, 61, 0.3);
+  border-radius: 24px;
+  padding: 48px;
+  margin-bottom: 40px;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 200, 61, 0.2),
+    inset 0 1px 2px rgba(255, 200, 61, 0.1);
+}
+
+.header-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(255, 200, 61, 0.15), transparent 50%);
+  pointer-events: none;
+}
+
+.profile-top-section {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===================================
+   AVATAR WITH HONEYCOMB FRAME
+   =================================== */
+.avatar-section {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.honeycomb-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  z-index: 0;
+}
+
+.honeycomb-icon {
+  position: absolute;
+  color: #FFC83D;
+  opacity: 0.3;
+  animation: rotateHoneycomb 8s linear infinite;
+}
+
+.honeycomb-1 {
+  font-size: 180px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.honeycomb-2 {
+  font-size: 120px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(30deg);
+  animation-delay: 2s;
+}
+
+.honeycomb-3 {
+  font-size: 80px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(60deg);
+  animation-delay: 4s;
+}
+
+@keyframes rotateHoneycomb {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+.avatar-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 160px;
+  height: 160px;
+}
+
+.profile-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #FFC83D;
+  box-shadow: 
+    0 0 30px rgba(255, 200, 61, 0.5),
+    0 8px 20px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 0 40px rgba(255, 200, 61, 0.7),
+    0 12px 30px rgba(0, 0, 0, 0.7);
+}
+
+.verified-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #FFC83D 0%, #FFD700 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #000000;
+  color: #000000;
+  box-shadow: 0 4px 15px rgba(255, 200, 61, 0.6);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.verified-badge-hive {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, rgba(45, 104, 196, 0.15) 0%, rgba(58, 123, 219, 0.15) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #2D68C4;
+  box-shadow: 0 4px 20px rgba(45, 104, 196, 0.5), inset 0 0 10px rgba(45, 104, 196, 0.2);
+  animation: pulse-blue 2s ease-in-out infinite;
+}
+
+.avatar-plus-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid #000;
+  background: linear-gradient(135deg, #FFC83D, #FFD700);
+  color: #000;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(255, 200, 61, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 3;
+}
+
+.avatar-plus-btn:hover,
+.avatar-plus-btn.active {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(255, 200, 61, 0.6);
+}
+
+.avatar-menu-modal {
+  width: 220px;
+  background: rgba(8, 8, 8, 0.92);
+  border: 1px solid rgba(255, 200, 61, 0.3);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.avatar-upload-btn,
+.avatar-save-btn,
+.avatar-remove-btn {
+  border: 1px solid rgba(255, 200, 61, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 200, 61, 0.12);
+  color: #FFC83D;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.avatar-save-btn {
+  background: linear-gradient(135deg, #FFC83D, #FFD700);
+  color: #000;
+  border-color: transparent;
+}
+
+.avatar-remove-btn {
+  color: #ff7f7f;
+  border-color: rgba(255, 127, 127, 0.35);
+  background: rgba(255, 127, 127, 0.12);
+}
+
+.avatar-upload-btn:hover,
+.avatar-save-btn:hover,
+.avatar-remove-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.avatar-upload-btn input {
+  display: none;
+}
+
+@keyframes pulse-blue {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 20px rgba(45, 104, 196, 0.5), inset 0 0 10px rgba(45, 104, 196, 0.2);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 6px 25px rgba(45, 104, 196, 0.7), inset 0 0 15px rgba(45, 104, 196, 0.3);
+  }
+}
+
+/* ===================================
+   PROFILE INFO SECTION
+   =================================== */
+.profile-info-section {
+  flex: 1;
+}
+
+.username-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.username-container img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+}
+
+.profile-username {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(135deg, #FFC83D 0%, #FFD700 50%, #FFC83D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.verified-sparkle {
+  color: #2D68C4;
+  filter: drop-shadow(0 2px 6px rgba(45, 104, 196, 0.4));
+  animation: none;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0.8;
+  }
+}
+
+.profile-handle {
+  font-size: 20px;
+  color: rgba(255, 200, 61, 0.7);
+  margin: 0 0 24px 0;
+  font-weight: 500;
+}
+
+/* ===================================
+   HONEY-THEMED STATS
+   =================================== */
+.profile-stats-honey {
+  display: flex;
+  gap: 48px;
+  margin: 24px 0;
+}
+
+.stat-honey {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: rgba(255, 200, 61, 0.08);
+  border: 1px solid rgba(255, 200, 61, 0.2);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-honey-clickable {
+  cursor: pointer;
+  border: 1px solid rgba(255, 200, 61, 0.2);
+  color: inherit;
+}
+
+.stat-honey::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 200, 61, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.stat-honey:hover::before {
+  left: 100%;
+}
+
+.stat-honey:hover {
+  background: rgba(255, 200, 61, 0.15);
+  border-color: rgba(255, 200, 61, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(255, 200, 61, 0.3);
+}
+
+.following-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.following-modal-card {
+  width: min(420px, 96vw);
+  max-height: 70vh;
+  background: #111;
+  border: 1px solid rgba(255, 200, 61, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.following-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 200, 61, 0.25);
+}
+
+.following-modal-header h3 {
+  margin: 0;
+  color: #FFC83D;
+}
+
+.following-close-btn {
+  border: 1px solid rgba(255, 200, 61, 0.4);
+  background: transparent;
+  color: #FFC83D;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.following-modal-list {
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.following-user-row {
+  width: 100%;
+  border: 0;
+  background: rgba(255, 200, 61, 0.06);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.following-user-row img {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.following-empty-text {
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  padding: 20px 0;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: #FFC83D;
+}
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-icon {
+  font-size: 16px;
+  color: #FFC83D;
+}
+
+/* ===================================
+   PROFILE BIO
+   =================================== */
+.profile-bio {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 24px 0;
+  max-width: 600px;
+}
+
+/* ===================================
+   HONEY ACTION BUTTONS
+   =================================== */
+.profile-actions-honey {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.btn-honey-primary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #FFC83D 0%, #FFD700 100%);
+  color: #000000;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 200, 61, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-honey-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-honey-primary:hover::before {
+  left: 100%;
+}
+
+.btn-honey-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 200, 61, 0.6);
+}
+
+.btn-honey-primary:active {
+  transform: translateY(0);
+}
+
+.btn-honey-secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: transparent;
+  color: #FFC83D;
+  border: 2px solid #FFC83D;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-honey-secondary:hover {
+  background: rgba(255, 200, 61, 0.1);
+  border-color: #FFD700;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 200, 61, 0.3);
+}
+
+/* ===================================
+   HONEY-THEMED TABS
+   =================================== */
+.tabs-honey {
+  display: flex;
+  gap: 0;
+  margin: 40px 0 32px;
+  border-bottom: 2px solid rgba(255, 200, 61, 0.2);
+  position: relative;
+}
+
+.tab-honey {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tab-honey:hover {
+  color: #FFC83D;
+  background: rgba(255, 200, 61, 0.05);
+}
+
+.tab-honey.active {
+  color: #FFC83D;
+  background: rgba(255, 200, 61, 0.1);
+}
+
+.tab-honey-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FFC83D, #FFD700, #FFC83D);
+  border-radius: 3px 3px 0 0;
+  animation: tabGlow 2s ease-in-out infinite;
+}
+
+@keyframes tabGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 200, 61, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 200, 61, 0.8);
+  }
+}
+
+/* ===================================
+   HONEY POSTS GRID
+   =================================== */
+.posts-grid-honey {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+  margin-bottom: 60px;
+  align-items: start;
+}
+
+/* No Posts State */
+.no-posts-honey {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  background: rgba(255, 200, 61, 0.05);
+  border: 2px dashed rgba(255, 200, 61, 0.3);
+  border-radius: 20px;
+}
+
+.no-posts-icon {
+  font-size: 80px;
+  color: rgba(255, 200, 61, 0.5);
+  margin-bottom: 20px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.no-posts-honey h3 {
+  font-size: 24px;
+  color: #FFC83D;
+  margin: 0 0 12px 0;
+}
+
+.no-posts-honey p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* ===================================
+   HONEY POST CARDS
+   =================================== */
+.honey-post-card {
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.95) 0%, rgba(8, 8, 8, 0.95) 100%);
+  border: 1px solid rgba(255, 200, 61, 0.28);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  backdrop-filter: blur(8px);
+  aspect-ratio: 0.95;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.honey-post-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #FFC83D, #FFD700, #FFC83D);
+  border-radius: 18px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.honey-post-card:hover::before {
+  opacity: 0.3;
+}
+
+.honey-post-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 200, 61, 0.5);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 200, 61, 0.2);
+}
+
+/* Honeycomb Decoration Overlay */
+.honeycomb-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.honeycomb-decoration {
+  font-size: 40px;
+  color: rgba(255, 200, 61, 0.3);
+  animation: rotateHoneycombSlow 10s linear infinite;
+}
+
+@keyframes rotateHoneycombSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Post Media */
+.honey-post-media {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #0f0f0f;
+}
+
+.honey-post-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.honey-post-card:hover .honey-post-img {
+  transform: scale(1.05);
+}
+
+.honey-post-img.text-only {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 200, 61, 0.1), rgba(0, 0, 0, 0.8));
+  padding: 40px;
+  text-align: center;
+  gap: 20px;
+}
+
+.text-only-icon {
+  font-size: 60px;
+  color: rgba(255, 200, 61, 0.5);
+}
+
+/* Post Overlay on Hover */
+.honey-post-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.45), transparent);
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+}
+
+.honey-post-content h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFC83D;
+  margin: 0 0 8px 0;
+  text-shadow: 0 0 10px rgba(255, 200, 61, 0.2);
+}
+
+.honey-post-content p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+/* Honey Post Actions */
+.honey-post-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 200, 61, 0.2);
+}
+
+.honey-action-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 200, 61, 0.1);
+  border: 1px solid rgba(255, 200, 61, 0.2);
+  color: #FFC83D;
+  cursor: pointer;
+  padding: 7px 10px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.honey-action-icon:hover {
+  background: rgba(255, 200, 61, 0.22);
+  border-color: rgba(255, 200, 61, 0.45);
+  transform: translateY(-1px);
+}
+
+.honey-action-icon.bookmark {
+  margin-left: auto;
+}
+
+/* Video Post Cards */
+.honey-post-card.video-card {
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-overlay-honey {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+.honey-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 200, 61, 0.3);
+  border-radius: 12px;
+  color: #FFC83D;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.honey-action-btn:hover {
+  background: rgba(255, 200, 61, 0.2);
+  border-color: #FFC83D;
+  transform: scale(1.1);
+}
+
+.honey-post-info {
+  padding: 14px 14px 16px;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.9), rgba(8, 8, 8, 0.96));
+  border-top: 1px solid rgba(255, 200, 61, 0.2);
+}
+
+.honey-post-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.honey-post-time {
+  font-size: 12px;
+  color: rgba(255, 200, 61, 0.72);
+  letter-spacing: 0.2px;
+}
+
+/* ===================================
+   FLOATING CREATE POST BUTTON
+   =================================== */
+.create-post-honey-btn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #FFC83D 0%, #FFD700 100%);
+  border: 3px solid #000000;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 30px rgba(255, 200, 61, 0.5),
+    0 0 40px rgba(255, 200, 61, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.create-post-honey-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.create-post-honey-btn:hover::before {
+  opacity: 1;
+}
+
+.create-bee-icon {
+  position: absolute;
+  font-size: 32px;
+  color: #000000;
+  animation: buzzAround 3s ease-in-out infinite;
+}
+
+@keyframes buzzAround {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(5px, -5px) rotate(15deg);
+  }
+  50% {
+    transform: translate(-3px, 3px) rotate(-10deg);
+  }
+  75% {
+    transform: translate(3px, 2px) rotate(5deg);
+  }
+}
+
+.plus-icon {
+  position: absolute;
+  font-size: 36px;
+  font-weight: 300;
+  color: #000000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.create-post-honey-btn:hover .plus-icon {
+  opacity: 1;
+}
+
+.create-post-honey-btn:hover .create-bee-icon {
+  opacity: 0;
+}
+
+.create-post-honey-btn:hover {
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 
+    0 12px 40px rgba(255, 200, 61, 0.7),
+    0 0 60px rgba(255, 200, 61, 0.5);
+}
+
+.create-post-honey-btn:active {
+  transform: scale(1.05) rotate(90deg);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .profile-container {
+    padding: 16px;
+  }
+
+  .profile-header-honey {
+    padding: 32px;
+  }
+
+  .profile-top-section {
+    gap: 32px;
+  }
+
+  .profile-username {
+    font-size: 36px;
+  }
+
+  .profile-stats-honey {
+    gap: 32px;
+  }
+
+  .posts-grid-honey {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 12px;
+  }
+
+  .profile-header-honey {
+    padding: 24px;
+  }
+
+  .profile-top-section {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .avatar-menu-modal {
+    width: min(220px, 80vw);
+  }
+
+  .honeycomb-frame {
+    width: 150px;
+    height: 150px;
+  }
+
+  .honeycomb-1 {
+    font-size: 140px;
+  }
+
+  .honeycomb-2 {
+    font-size: 100px;
+  }
+
+  .honeycomb-3 {
+    font-size: 60px;
+  }
+
+  .avatar-wrapper,
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-username {
+    font-size: 28px;
+  }
+
+  .profile-handle {
+    font-size: 16px;
+  }
+
+  .profile-stats-honey {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-honey {
+    padding: 12px 20px;
+  }
+
+  .stat-number {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .profile-bio {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .profile-actions-honey {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-honey-primary,
+  .btn-honey-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tabs-honey {
+    overflow-x: auto;
+    margin: 24px 0 20px;
+  }
+
+  .tab-honey {
+    padding: 12px 20px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .posts-grid-honey {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .honey-post-card {
+    aspect-ratio: auto;
+    min-height: 400px;
+  }
+
+  .create-post-honey-btn {
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .create-bee-icon {
+    font-size: 28px;
+  }
+
+  .plus-icon {
+    font-size: 32px;
+  }
+
+  .flying-bees {
+    display: none;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .profile-header-honey {
+    padding: 20px;
+  }
+
+  .profile-username {
+    font-size: 24px;
+  }
+
+  .profile-stats-honey {
+    width: 100%;
+  }
+
+  .stat-honey {
+    flex: 1;
+    padding: 10px 16px;
+  }
+
+  .stat-number {
+    font-size: 20px;
+  }
+}

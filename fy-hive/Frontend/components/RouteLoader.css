@@ -1,0 +1,46 @@
+.route-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 8% 16%, rgba(255, 200, 61, 0.2), transparent 35%),
+    radial-gradient(circle at 90% 8%, rgba(255, 170, 20, 0.18), transparent 35%),
+    linear-gradient(140deg, #060402 0%, #120c04 45%, #080502 100%);
+}
+
+.route-loader-inner {
+  text-align: center;
+}
+
+.route-loader-bee {
+  font-size: 68px;
+  color: #ffc83d;
+  animation: routeBeeFloat 1.9s ease-in-out infinite;
+  filter: drop-shadow(0 0 22px rgba(255, 200, 61, 0.62));
+}
+
+.route-loader-text {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffd976;
+}
+
+@keyframes routeBeeFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-14px) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(-4deg);
+  }
+}

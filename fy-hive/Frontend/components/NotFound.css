@@ -1,0 +1,110 @@
+:root {
+  --nf-bg: linear-gradient(135deg, #fef9ea 0%, #fff7d7 45%, #fff2be 100%);
+  --nf-card: #fffdf6;
+  --nf-text: #2e220d;
+  --nf-muted: #6c5425;
+  --nf-border: rgba(255, 184, 24, 0.32);
+  --nf-btn: linear-gradient(135deg, #ffc83d, #ffb200);
+}
+
+[data-theme="dark"] {
+  --nf-bg: linear-gradient(135deg, #090603 0%, #150e04 45%, #0e0903 100%);
+  --nf-card: #1c1306;
+  --nf-text: #ffe6ad;
+  --nf-muted: #d3b370;
+  --nf-border: rgba(255, 184, 24, 0.24);
+  --nf-btn: linear-gradient(135deg, #ffc83d, #ffb200);
+}
+
+.notfound-page {
+  min-height: 100vh;
+  background: var(--nf-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.notfound-bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(30deg, transparent 48%, rgba(255, 184, 24, 0.22) 49%, rgba(255, 184, 24, 0.22) 51%, transparent 52%),
+    linear-gradient(90deg, transparent 48%, rgba(255, 184, 24, 0.22) 49%, rgba(255, 184, 24, 0.22) 51%, transparent 52%),
+    linear-gradient(150deg, transparent 48%, rgba(255, 184, 24, 0.22) 49%, rgba(255, 184, 24, 0.22) 51%, transparent 52%);
+  background-size: 80px 138px;
+}
+
+.notfound-shell {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.notfound-art {
+  width: min(100%, 760px);
+}
+
+.notfound-art-card {
+  background: var(--nf-card);
+  border: 1px solid var(--nf-border);
+  border-radius: 28px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.honeycomb-mark {
+  font-size: 54px;
+  color: #f5b200;
+}
+
+.oops-badge {
+  margin: 10px auto 0;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--nf-border);
+  color: var(--nf-muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.error-code {
+  margin: 10px 0 0;
+  font-size: clamp(4rem, 12vw, 7rem);
+  line-height: 1;
+  font-weight: 900;
+  color: #ffb200;
+}
+
+.error-title {
+  margin: 10px 0 0;
+  color: var(--nf-text);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.error-copy {
+  margin: 10px auto 0;
+  color: var(--nf-muted);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.notfound-home-btn {
+  margin: 20px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #1f1505;
+  background: var(--nf-btn);
+  border: 1px solid rgba(20, 10, 0, 0.2);
+  border-radius: 14px;
+  font-weight: 800;
+  padding: 11px 16px;
+}

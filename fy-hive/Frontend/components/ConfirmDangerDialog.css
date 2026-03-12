@@ -1,0 +1,97 @@
+.danger-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 3, 1, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.danger-dialog {
+  width: min(100%, 360px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 190, 30, 0.3);
+  background: linear-gradient(140deg, #fff8e7, #fff2d0);
+  color: #2f210a;
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .danger-dialog {
+  background: linear-gradient(140deg, #221707, #1a1205);
+  color: #f7d998;
+  border-color: rgba(255, 190, 30, 0.22);
+}
+
+.danger-header {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.danger-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d18b00;
+  font-weight: 800;
+}
+
+[data-theme="dark"] .danger-title {
+  color: #f2b437;
+}
+
+.danger-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.76;
+  cursor: pointer;
+}
+
+.danger-body {
+  padding: 0 14px 10px;
+}
+
+.danger-body p {
+  margin: 0;
+  color: #6e5422;
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .danger-body p {
+  color: #c4a46a;
+}
+
+.danger-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 14px 14px;
+}
+
+.danger-confirm {
+  border: 1px solid transparent;
+  background: rgba(245, 165, 36, 0.12);
+  color: #d18b00;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.danger-confirm:hover {
+  border-color: rgba(245, 165, 36, 0.5);
+}
+
+[data-theme="dark"] .danger-confirm {
+  color: #f2b437;
+  background: rgba(245, 165, 36, 0.12);
+}

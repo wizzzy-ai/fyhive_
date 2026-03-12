@@ -1,0 +1,10 @@
+node_modules/
+.env
+
+uploads/
+frontend/uploads/
+backend/uploads/
+
+*.mp4
+*.mov
+*.zip

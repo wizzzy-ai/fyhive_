@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{subject}}</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    .header {
+      background: linear-gradient(135deg, {{brandColor}} 0%, {{secondaryColor}} 100%);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header h1 {
+      color: #2c3e50;
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .header p {
+      color: #2c3e50;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .content {
+      padding: 40px 30px;
+      color: #34495e;
+    }
+    .content p {
+      margin: 20px 0;
+    }
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, {{ctaColor}} 0%, {{ctaSecondaryColor}} 100%);
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      margin: 20px 0;
+    }
+    .footer {
+      background-color: #f8f9fa;
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid #dee2e6;
+    }
+    .footer p {
+      margin: 10px 0;
+      color: #6c757d;
+      font-size: 14px;
+    }
+    .unsubscribe {
+      background-color: {{brandColor}};
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      display: inline-block;
+      margin: 10px 0;
+    }
+    .social-links {
+      margin: 20px 0;
+    }
+    .social-links a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: {{ctaColor}};
+    }
+    .highlight {
+      background-color: {{highlightColor}};
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .two-column {
+      display: table;
+      width: 100%;
+      margin: 20px 0;
+    }
+    .column {
+      display: table-cell;
+      width: 50%;
+      padding: 0 10px;
+      vertical-align: top;
+    }
+    @media only screen and (max-width: 600px) {
+      .container {
+        width: 100% !important;
+      }
+      .two-column {
+        display: block;
+      }
+      .column {
+        display: block;
+        width: 100%;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tracking Pixel -->
+  <img src="{{baseUrl}}/api/newsletter/track/open/{{newsletterId}}/{{email}}" width="1" height="1" style="display:none;" alt="" />
+
+  <div class="container">
+    <div class="header">
+      <h1>{{brandName}}</h1>
+      <p>{{tagline}}</p>
+    </div>
+
+    <div class="content">
+      {{{body}}}
+    </div>
+
+    <div class="footer">
+      <p>{{footerText}}</p>
+      <p>
+        <a href="{{baseUrl}}/api/newsletter/track/click/{{newsletterId}}/{{email}}/unsubscribe?url={{frontendUrl}}/unsubscribe?email={{email}}" class="unsubscribe">Unsubscribe</a>
+      </p>
+      <div class="social-links">
+        {{#each socialLinks}}
+        <a href="{{baseUrl}}/api/newsletter/track/click/{{newsletterId}}/{{email}}/social-{{@key}}?url={{this}}">{{@key}}</a>{{#unless @last}} | {{/unless}}
+        {{/each}}
+      </div>
+      <p>{{copyright}}</p>
+      <p style="font-size: 12px;">{{address}}</p>
+    </div>
+  </div>
+</body>
+</html>

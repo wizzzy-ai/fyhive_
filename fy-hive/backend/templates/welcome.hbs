@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{subject}}</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f5f7fa; }
+    .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+    .header { background: linear-gradient(135deg, #FFC83D 0%, #FF8C00 100%); padding: 40px 30px; text-align: center; }
+    .header h1 { color: #2c3e50; margin: 0; font-size: 32px; font-weight: 700; }
+    .welcome-icon { font-size: 48px; margin-bottom: 10px; }
+    .content { padding: 40px 30px; line-height: 1.8; color: #34495e; text-align: center; }
+    .content p { margin: 20px 0; font-size: 18px; }
+    .features { display: table; width: 100%; margin: 30px 0; }
+    .feature { display: table-cell; width: 33.33%; padding: 0 10px; vertical-align: top; text-align: center; }
+    .feature-icon { font-size: 36px; margin-bottom: 10px; }
+    .feature h4 { color: #2c3e50; margin: 10px 0; }
+    .cta-button { display: inline-block; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; padding: 18px 35px; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 18px; margin: 20px 0; }
+    .footer { background-color: #f8f9fa; padding: 30px; text-align: center; border-top: 1px solid #dee2e6; }
+    .footer p { margin: 10px 0; color: #6c757d; font-size: 14px; }
+    .unsubscribe { background-color: #FFC83D; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; margin: 10px 0; }
+    .social-links { margin: 20px 0; }
+    .social-links a { margin: 0 10px; text-decoration: none; color: #3498db; }
+    @media only screen and (max-width: 600px) {
+      .features { display: block; }
+      .feature { display: block; width: 100%; padding: 0; margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tracking Pixel -->
+  <img src="{{baseUrl}}/api/newsletter/track/open/{{newsletterId}}/{{email}}" width="1" height="1" style="display:none;" alt="" />
+
+  <div class="container">
+    <div class="header">
+      <div class="welcome-icon">🎉</div>
+      <h1>{{brandName}}</h1>
+      <p>Welcome to our community!</p>
+    </div>
+    <div class="content">
+      <h2 style="color: #2c3e50; margin-bottom: 20px;">{{headline}}</h2>
+
+      <p>{{welcomeMessage}}</p>
+
+      {{#if features}}
+      <div class="features">
+        {{#each features}}
+        <div class="feature">
+          <div class="feature-icon">{{icon}}</div>
+          <h4>{{title}}</h4>
+          <p>{{description}}</p>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      <div style="text-align: center; margin: 30px 0;">
+        <a href="{{baseUrl}}/api/newsletter/track/click/{{newsletterId}}/{{email}}/get-started?url={{getStartedUrl}}" class="cta-button">{{ctaText}}</a>
+      </div>
+
+      <p>{{closingMessage}}</p>
+    </div>
+    <div class="footer">
+      <p>{{footerText}}</p>
+      <p>
+        <a href="{{baseUrl}}/api/newsletter/track/click/{{newsletterId}}/{{email}}/unsubscribe?url={{frontendUrl}}/unsubscribe?email={{email}}" class="unsubscribe">Unsubscribe</a>
+      </p>
+      <div class="social-links">
+        <a href="{{baseUrl}}/api/newsletter/track/click/{{newsletterId}}/{{email}}/social-facebook?url=https://facebook.com/fyhive">Facebook</a> |
+        <a href="{{baseUrl}}/api/newsletter/track/click/{{newsletterId}}/{{email}}/social-twitter?url=https://twitter.com/fyhive">Twitter</a> |
+        <a href="{{baseUrl}}/api/newsletter/track/click/{{newsletterId}}/{{email}}/social-linkedin?url=https://linkedin.com/company/fyhive">LinkedIn</a>
+      </div>
+      <p>© 2026 {{brandName}}. All rights reserved.</p>
+      <p style="font-size: 12px;">123 FyHive Street, Innovation City, IC 12345</p>
+    </div>
+  </div>
+</body>
+</html>
